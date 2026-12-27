@@ -112,9 +112,9 @@ State is stored in a pre-existing Azure Storage account.
 ## Deployment
 
 CI (`.github/workflows/ci.yml`) calls the shared `neuroticsasquat-ch/workflows` Python workflow — ruff,
-pyright and pytest, with the test env from `.github/ci/env` — on every PR and on push to `main` — plus an
+pyright and pytest, with the test env from `.github/ci/env` — on every PR, plus an
 `infra` job: `tofu fmt -check`, `tofu init -backend=false -lockfile=readonly` and `tofu validate`. Its
-`ci` job is the one required check.
+`ci` job is the one required check. On push to `main` the checks are skipped and only `ci` runs.
 
 When `ci` succeeds on a push to `main`, the deploy workflow runs in two stages:
 

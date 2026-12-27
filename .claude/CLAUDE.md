@@ -45,7 +45,7 @@ Pre-commit hooks run the four checks automatically on commit.
 
 ## Deployment
 
-CI (`ci.yml`) calls the shared `neuroticsasquat-ch/workflows` `python.yml@v1` on every PR and on push to `main`; its test env lives in `.github/ci/env`, and its `ci` job is the one required check. When `ci` succeeds on a push to `main`, `azure-functions-app-python.yml` runs Terraform → deploy. Authenticated via OIDC (workload identity federation). Environment: `prod` (requires approval).
+CI (`ci.yml`) calls the shared `neuroticsasquat-ch/workflows` `python.yml@v1` on every PR (on push to `main` the checks are skipped and only `ci` runs, because the deploy waits for it); its test env lives in `.github/ci/env`, and its `ci` job is the one required check. When `ci` succeeds on a push to `main`, `azure-functions-app-python.yml` runs Terraform → deploy. Authenticated via OIDC (workload identity federation). Environment: `prod` (requires approval).
 
 `ci.yml` also has an `infra` job (`tofu fmt -check`, `tofu init -backend=false -lockfile=readonly`, `tofu validate`) inside the `ci` gate.
 
