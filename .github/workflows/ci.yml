@@ -1,5 +1,8 @@
 name: ci
 
+# The checks run on pull requests only: main takes changes through a PR with a green `ci`, so
+# running them again after the merge repeats it. A push to main runs only `ci`, which passes on the
+# skipped jobs. Keep the push trigger: azure-functions-app-python.yml deploys when that run succeeds.
 on:
   pull_request:
   push:
@@ -17,12 +20,14 @@ jobs:
   # uv sync, ruff check, ruff format --check, pyright, pytest. Scope and options live in pyproject.toml;
   # the test env comes from .github/ci/env. No image: this is an Azure Functions app.
   python:
+    if: github.event_name == 'pull_request'
     uses: neuroticsasquat-ch/workflows/.github/workflows/python.yml@v1
 
   # The deploy's `tofu init` is otherwise the first thing to read infra/. Here a provider bump the
   # config doesn't survive, or a lock file that no longer satisfies the constraints, fails the PR,
   # and dependencies.yml leaves a red Dependabot PR for a person instead of merging it.
   infra:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     defaults:
       run:

@@ -1,8 +1,8 @@
 #file: noinspection UndefinedParamsPresent
 name: Deploy to Azure Function
 
-# Runs after the `ci` workflow succeeds on a push to main, so a deploy only ever follows the
-# shared checks (ci.yml). Kept as its own workflow rather than jobs in ci.yml so the Azure OIDC
+# Runs after the `ci` workflow succeeds on a push to main. The checks themselves ran on the PR, which
+# the main ruleset requires to be green; on main they are skipped (ci.yml). Kept as its own workflow rather than jobs in ci.yml so the Azure OIDC
 # grant (`id-token: write`) and the Azure secrets never sit in a workflow that runs on every PR.
 on:
   workflow_run:
